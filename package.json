@@ -1,0 +1,53 @@
+{
+  "name": "@norman404/comal",
+  "version": "0.1.0",
+  "description": "Runs minerva, an optional Go worker and any JS app as one stack, by convention",
+  "keywords": [
+    "bun",
+    "go",
+    "minerva",
+    "reverse-proxy",
+    "unix-socket",
+    "cli"
+  ],
+  "homepage": "https://github.com/norman404/comal#readme",
+  "bugs": {
+    "url": "https://github.com/norman404/comal/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/norman404/comal.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "comal": "dist/cli.js"
+  },
+  "exports": {
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "default": "./dist/testing.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && bun build ./src/cli.ts ./src/testing.ts --target node --outdir dist && tsc -p tsconfig.build.json && chmod +x dist/cli.js",
+    "test": "bun test ./src ./test",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "bun run typecheck && bun run test && bun run build"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^6.0.0"
+  }
+}

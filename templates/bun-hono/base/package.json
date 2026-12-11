@@ -1,0 +1,21 @@
+{
+  "name": "__NAME__",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "comal dev",
+    "start": "comal start",
+    "build": "comal build",
+    "routes": "comal routes",
+    "app:dev": "bun --watch --no-clear-screen src/index.ts",
+    "app:start": "bun src/index.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "hono": "^5.0.1"
+  },
+  "devDependencies": {
+    "@norman404/comal": "__COMAL_DEPENDENCY__",
+    "@types/bun": "^1.4.5"
+  }
+}
